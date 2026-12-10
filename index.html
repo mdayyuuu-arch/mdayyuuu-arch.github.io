@@ -1,191 +1,49 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RaOne 3D Effect</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaOne Shape Morph</title>
+    <style>
 
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html, body {
-  width: 100%;
-  min-height: 100%;
-  background: #000;
-  overflow-x: hidden;
-}
-
-#scroll-container {
-  height: 500vh;
-  width: 100%;
-}
-
-#webglCanvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  display: block;
-}
-</style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            overflow: hidden;
+        }
+        #webgl-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    </style>
 </head>
-
 <body>
-<div id="scroll-container"></div>
-<canvas id="webglCanvas"></canvas>
+    <canvas id="webgl-canvas"></canvas>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHTMLHeight, 0.1, 1000);
+        camera.position.z = 8;
 
-<script>
-const scene = new THREE.Scene();
+        const renderer = new THREE.WebGLRenderer({
+            canvas: document.getElementById('webgl-canvas'),
+            alpha: true
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-const camera = new THREE.PerspectiveCamera(
-  75,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  1000
-);
+        const count = 5000;
+        const geometry = new THREE.InstancedBufferGeometry();
 
-camera.position.z = 10;
+        const baseGeometry = new THREE.BoxGeometry(0.08, 0.08, 0.08);
+        geometry.index = baseGeometry.index;
+        geometry.attributes.position = baseGeometry.attributes.position;
 
-const renderer = new THREE.WebGLRenderer({
-  canvas: document.getElementById("webglCanvas"),
-  antialias: true,
-  alpha: true
-});
-
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-const count = 5000;
-
-const geometry = new THREE.InstancedBufferGeometry();
-const baseGeometry = new THREE.BoxGeometry(0.1, 0.1, 0.1);
-
-geometry.index = baseGeometry.index;
-geometry.attributes.position = baseGeometry.attributes.position;
-geometry.attributes.normal = baseGeometry.attributes.normal;
-geometry.instanceCount = count;
-
-const startPositions = new Float32Array(count * 3);
-const targetPositions = new Float32Array(count * 3);
-
-for (let i = 0; i < count; i++) {
-  startPositions[i * 3] = (Math.random() - 0.5) * 20;
-  startPositions[i * 3 + 1] = (Math.random() - 0.5) * 20;
-  startPositions[i * 3 + 2] = (Math.random() - 0.5) * 20;
-
-  const phi = Math.acos(-1 + (2 * i) / count);
-  const theta = Math.sqrt(count * Math.PI) * phi;
-
-  targetPositions[i * 3] =
-    1.5 * Math.cos(theta) * Math.sin(phi);
-
-  targetPositions[i * 3 + 1] =
-    1.5 * Math.sin(theta) * Math.sin(phi);
-
-  targetPositions[i * 3 + 2] =
-    1.5 * Math.cos(phi);
-}
-
-geometry.setAttribute(
-  "aStartPos",
-  new THREE.InstancedBufferAttribute(startPositions, 3)
-);
-
-geometry.setAttribute(
-  "aTargetPos",
-  new THREE.InstancedBufferAttribute(targetPositions, 3)
-);
-
-const material = new THREE.ShaderMaterial({
-  uniforms: {
-    uProgress: { value: 0 }
-  },
-
-  vertexShader: `
-    attribute vec3 aStartPos;
-    attribute vec3 aTargetPos;
-
-    uniform float uProgress;
-    varying vec3 vColor;
-
-    float easeInOut(float t) {
-      return t < 0.5
-        ? 4.0 * t * t * t
-        : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0;
-    }
-
-    void main() {
-      float progress = easeInOut(uProgress);
-
-      vec3 currentPos = mix(
-        aStartPos,
-        aTargetPos,
-        progress
-      );
-
-      vec4 mvPosition = modelViewMatrix *
-        vec4(currentPos + position, 1.0);
-
-      gl_Position = projectionMatrix * mvPosition;
-
-      vColor = mix(
-        vec3(0.5, 0.0, 0.1),
-        vec3(0.0, 1.0, 1.0),
-        progress
-      );
-    }
-  `,
-
-  fragmentShader: `
-    varying vec3 vColor;
-
-    void main() {
-      gl_FragColor = vec4(vColor, 1.0);
-    }
-  `,
-
-  transparent: false
-});
-
-const mesh = new THREE.Mesh(geometry, material);
-scene.add(mesh);
-
-let scrollProgress = 0;
-
-window.addEventListener("scroll", () => {
-  const maxScroll =
-    document.documentElement.scrollHeight - window.innerHeight;
-
-  scrollProgress = maxScroll > 0
-    ? window.scrollY / maxScroll
-    : 0;
-});
-
-function animate() {
-  requestAnimationFrame(animate);
-
-  material.uniforms.uProgress.value +=
-    (scrollProgress - material.uniforms.uProgress.value) * 0.1;
-
-  mesh.rotation.y += 0.005;
-
-  renderer.render(scene, camera);
-}
-
-animate();
-
-window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-});
-</script>
-</body>
-</html>
+        const initialPositions = new Float32Array(count * 3);
