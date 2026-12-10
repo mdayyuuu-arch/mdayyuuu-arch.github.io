@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#140a30">
+<meta name="theme-color" content="#050102">
 <title>Mohammed Ayaan | AI Engineer & Ethical Hacker</title>
 <meta name="description" content="Mohammed Ayaan: full stack AI engineer, ethical hacker and founder of Mech Fusion. 3rd year ME student at MCET Hyderabad, building everything from an Android phone.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="boot" aria-hidden="true"><pre id="bootlog"></pre></div>
 <canvas id="stage" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="cursor" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="mark" href="#top">Ayaan</a>
+  <a class="mark" href="#top">AYAAN.SYS</a>
+  <p class="state" aria-hidden="true"><i></i><span>Online</span><span class="clock" id="clock">--:--:--</span></p>
   <nav aria-label="Sections">
     <a href="#projects">Projects</a>
     <a href="#credentials">Certificates</a>
@@ -26,16 +31,17 @@
 
 <main id="top">
   <section class="hero">
-    <p class="status"><i></i>Online from MCET Hyderabad</p>
-    <h1>AYAAN</h1>
-    <div class="dim" aria-hidden="true"><span>Mohammed Ayaan, full stack AI engineer</span></div>
+    <p class="loc"><i></i>Online from MCET Hyderabad</p>
+    <h1 data-text="AYAAN">AYAAN</h1>
+    <p class="full">Mohammed Ayaan, full stack AI engineer</p>
+    <p class="threat" aria-hidden="true">Player 1 <b>Mohammed Ayaan</b> Status <b>Unstoppable</b></p>
     <p class="roles">Ethical hacker. AI builder. Founder of Mech Fusion.</p>
     <p class="intro">3rd year ME student at MCET Hyderabad. Building AI tools, hunting bugs, creating assistive tech, all from an Android phone. No laptop. No excuses. Just code.</p>
     <div class="actions">
       <a class="btn" href="#projects">View projects</a>
       <a class="btn alt" href="#links">All links</a>
     </div>
-    <dl class="titleblock">
+    <dl class="readout">
       <div><dt>Device</dt><dd>Android phone</dd></div>
       <div><dt>IDE</dt><dd>Termux</dd></div>
       <div><dt>Hosting</dt><dd>Render + GitHub Pages</dd></div>
@@ -45,62 +51,62 @@
 
   <section id="projects" class="sheet">
     <h2>What I've built</h2>
-    <p class="note">Ten builds. Each one was written and deployed from the phone.</p>
-    <ul class="register">
-      <li>
-        <div class="who"><h3>AYAAN OS</h3><span class="st live">Live</span></div>
-        <div class="what"><p>Full-stack AI hacker dashboard with four modules: AI Roaster, Recon Engine, Money Tracker and Meme Forge. Built in Termux, powered by Groq LLaMA 3.3 70B.</p>
+    <p class="note">Ten builds. Every one was written and deployed from the phone. Tap a card to open it.</p>
+    <ul class="deck">
+      <li class="card">
+        <div class="head"><h3><a class="stretch" href="https://ayaan-os.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="AYAAN OS, open live app">AYAAN OS</a></h3><span class="st live">Live</span></div>
+        <p>Full-stack AI hacker dashboard with four modules: AI Roaster, Recon Engine, Money Tracker and Meme Forge. Built in Termux, powered by Groq LLaMA 3.3 70B.</p>
         <p class="stack">React, Node.js, Groq AI, Render</p>
-        <a href="https://ayaan-os.onrender.com" target="_blank" rel="noopener noreferrer nofollow">Open live app</a></div>
+        <span class="go" aria-hidden="true">Open live app</span>
       </li>
-      <li>
-        <div class="who"><h3>NETGUARD AI</h3><span class="st live">Live</span></div>
-        <div class="what"><p>ML-powered network security dashboard. Real-time packet capture with tshark, anomaly detection and live traffic monitoring.</p>
+      <li class="card">
+        <div class="head"><h3><a class="stretch" href="https://mdayyuuu-arch.github.io/netguard-ai" target="_blank" rel="noopener noreferrer" aria-label="NETGUARD AI, open live dashboard">NETGUARD AI</a></h3><span class="st live">Live</span></div>
+        <p>ML-powered network security dashboard. Real-time packet capture with tshark, anomaly detection and live traffic monitoring.</p>
         <p class="stack">Python, ML, tshark</p>
-        <a href="https://mdayyuuu-arch.github.io/netguard-ai" target="_blank" rel="noopener noreferrer nofollow">Open live dashboard</a></div>
+        <span class="go" aria-hidden="true">Open live dashboard</span>
       </li>
-      <li>
-        <div class="who"><h3>RECONIFY</h3><span class="st live">Live</span></div>
-        <div class="what"><p>Lightweight OSINT recon tool. Subdomain enumeration, tech stack fingerprinting and breach exposure checks from a single CLI command.</p>
+      <li class="card">
+        <div class="head"><h3><a class="stretch" href="https://github.com/mdayyuuu-arch/reconify" target="_blank" rel="noopener noreferrer" aria-label="RECONIFY, view on GitHub">RECONIFY</a></h3><span class="st live">Live</span></div>
+        <p>Lightweight OSINT recon tool. Subdomain enumeration, tech stack fingerprinting and breach exposure checks from a single CLI command.</p>
         <p class="stack">Python, OSINT, CLI</p>
-        <a href="https://github.com/mdayyuuu-arch/reconify" target="_blank" rel="noopener noreferrer nofollow">View on GitHub</a></div>
+        <span class="go" aria-hidden="true">View on GitHub</span>
       </li>
-      <li>
-        <div class="who"><h3>AYAANKIT PRO</h3><span class="st live">Live</span></div>
-        <div class="what"><p>SaaS pentesting toolkit: port scanner, vulnerability checker, DNS and SSL tools, subdomain finder and a PDF report generator.</p>
+      <li class="card">
+        <div class="head"><h3><a class="stretch" href="https://ayaankit-pro.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="AYAANKIT PRO, open live tool">AYAANKIT PRO</a></h3><span class="st live">Live</span></div>
+        <p>SaaS pentesting toolkit: port scanner, vulnerability checker, DNS and SSL tools, subdomain finder and a PDF report generator.</p>
         <p class="stack">Python, Flask, Render</p>
-        <a href="https://ayaankit-pro.onrender.com" target="_blank" rel="noopener noreferrer nofollow">Open live tool</a></div>
+        <span class="go" aria-hidden="true">Open live tool</span>
       </li>
-      <li>
-        <div class="who"><h3>FRIDAY AI ASSISTANT</h3><span class="st live">Live</span></div>
-        <div class="what"><p>Iron Man inspired assistant. React and Claude API with Gmail and Calendar integration, a HUD interface and voice support.</p>
-        <p class="stack">React, Claude API, MCP</p></div>
+      <li class="card">
+        <div class="head"><h3>FRIDAY AI ASSISTANT</h3><span class="st live">Live</span></div>
+        <p>Iron Man inspired assistant. React and Claude API with Gmail and Calendar integration, a HUD interface and voice support.</p>
+        <p class="stack">React, Claude API, MCP</p>
       </li>
-      <li>
-        <div class="who"><h3>UDHAARI TRACKER</h3><span class="st live">Live</span></div>
-        <div class="what"><p>Friend debt tracker with WhatsApp reminder automation, a JSON ledger and a pending amount tracker.</p>
+      <li class="card">
+        <div class="head"><h3><a class="stretch" href="https://github.com/mdayyuuu-arch/udhaari-tracker" target="_blank" rel="noopener noreferrer" aria-label="UDHAARI TRACKER, view on GitHub">UDHAARI TRACKER</a></h3><span class="st live">Live</span></div>
+        <p>Friend debt tracker with WhatsApp reminder automation, a JSON ledger and a pending amount tracker.</p>
         <p class="stack">Python, automation, CLI</p>
-        <a href="https://github.com/mdayyuuu-arch/udhaari-tracker" target="_blank" rel="noopener noreferrer nofollow">View on GitHub</a></div>
+        <span class="go" aria-hidden="true">View on GitHub</span>
       </li>
-      <li>
-        <div class="who"><h3>FIRE DETECTION</h3><span class="st live">Live</span></div>
-        <div class="what"><p>Real-time fire detection with computer vision, deployed on Kaggle from the phone. Analyses video streams with an ML model.</p>
-        <p class="stack">Python, OpenCV, Kaggle</p></div>
+      <li class="card">
+        <div class="head"><h3>FIRE DETECTION</h3><span class="st live">Live</span></div>
+        <p>Real-time fire detection with computer vision, deployed on Kaggle from the phone. Analyses video streams with an ML model.</p>
+        <p class="stack">Python, OpenCV, Kaggle</p>
       </li>
-      <li>
-        <div class="who"><h3>LANE DETECTION</h3><span class="st live">Live</span></div>
-        <div class="what"><p>Autonomous vehicle lane detection. Processes road footage in real time to find lane markings.</p>
-        <p class="stack">Python, OpenCV, NumPy</p></div>
+      <li class="card">
+        <div class="head"><h3>LANE DETECTION</h3><span class="st live">Live</span></div>
+        <p>Autonomous vehicle lane detection. Processes road footage in real time to find lane markings.</p>
+        <p class="stack">Python, OpenCV, NumPy</p>
       </li>
-      <li>
-        <div class="who"><h3>CROWD DETECTION</h3><span class="st build">Building</span></div>
-        <div class="what"><p>AI crowd density detection for public safety. A deep learning model for real-time crowd level monitoring.</p>
-        <p class="stack">Python, OpenCV, deep learning</p></div>
+      <li class="card">
+        <div class="head"><h3>CROWD DETECTION</h3><span class="st build">Building</span></div>
+        <p>AI crowd density detection for public safety. A deep learning model for real-time crowd level monitoring.</p>
+        <p class="stack">Python, OpenCV, deep learning</p>
       </li>
-      <li>
-        <div class="who"><h3>SMART WALKING STICK</h3><span class="st idea">Startup</span></div>
-        <div class="what"><p>IoT walking stick for visually impaired people. ESP32 obstacle detection with haptic feedback, designed for rural India.</p>
-        <p class="stack">ESP32, IoT, Arduino</p></div>
+      <li class="card">
+        <div class="head"><h3>SMART WALKING STICK</h3><span class="st idea">Startup</span></div>
+        <p>IoT walking stick for visually impaired people. ESP32 obstacle detection with haptic feedback, designed for rural India.</p>
+        <p class="stack">ESP32, IoT, Arduino</p>
       </li>
     </ul>
   </section>
@@ -122,29 +128,29 @@
   <section id="links" class="sheet">
     <h2>All links</h2>
     <div class="linkgrid">
-      <div>
+      <div class="card">
         <h3>Profiles</h3>
         <ul>
-          <li><a href="https://github.com/mdayyuuu-arch" target="_blank" rel="noopener noreferrer nofollow">GitHub <em>mdayyuuu-arch</em></a></li>
-          <li><a href="https://instagram.com/ayaan_0799" target="_blank" rel="noopener noreferrer nofollow">Instagram <em>ayaan_0799</em></a></li>
-          <li><a href="https://linkedin.com/in/mohammed-ayaan01" target="_blank" rel="noopener noreferrer nofollow">LinkedIn <em>Mohammed Ayaan</em></a></li>
-          <li><a href="https://fiverr.com/nomeanno" target="_blank" rel="noopener noreferrer nofollow">Fiverr <em>nomeanno</em></a></li>
+          <li><a href="https://github.com/mdayyuuu-arch" target="_blank" rel="noopener noreferrer">GitHub <em>mdayyuuu-arch</em></a></li>
+          <li><a href="https://instagram.com/ayaan_0799" target="_blank" rel="noopener noreferrer">Instagram <em>ayaan_0799</em></a></li>
+          <li><a href="https://linkedin.com/in/mohammed-ayaan01" target="_blank" rel="noopener noreferrer">LinkedIn <em>Mohammed Ayaan</em></a></li>
+          <li><a href="https://fiverr.com/nomeanno" target="_blank" rel="noopener noreferrer">Fiverr <em>nomeanno</em></a></li>
         </ul>
       </div>
-      <div>
+      <div class="card">
         <h3>Security</h3>
         <ul>
-          <li><a href="https://tryhackme.com/p/pvt1iamayaan" target="_blank" rel="noopener noreferrer nofollow">TryHackMe <em>top 4% global</em></a></li>
-          <li><a href="https://bugcrowd.com" target="_blank" rel="noopener noreferrer nofollow">Bugcrowd <em>Mohammed Ayaan</em></a></li>
-          <li><a href="https://hackerone.com" target="_blank" rel="noopener noreferrer nofollow">HackerOne <em>Mohammed Ayaan</em></a></li>
+          <li><a href="https://tryhackme.com/p/pvt1iamayaan" target="_blank" rel="noopener noreferrer">TryHackMe <em>top 4% global</em></a></li>
+          <li><a href="https://bugcrowd.com" target="_blank" rel="noopener noreferrer">Bugcrowd <em>Mohammed Ayaan</em></a></li>
+          <li><a href="https://hackerone.com" target="_blank" rel="noopener noreferrer">HackerOne <em>Mohammed Ayaan</em></a></li>
         </ul>
       </div>
-      <div>
+      <div class="card">
         <h3>Live projects</h3>
         <ul>
-          <li><a href="https://ayaan-os.onrender.com" target="_blank" rel="noopener noreferrer nofollow">AYAAN OS <em>AI hacker dashboard</em></a></li>
-          <li><a href="https://ayaankit-pro.onrender.com" target="_blank" rel="noopener noreferrer nofollow">AYAANKIT PRO <em>pentest toolkit</em></a></li>
-          <li><a href="https://mdayyuuu-arch.github.io/netguard-ai" target="_blank" rel="noopener noreferrer nofollow">NETGUARD AI <em>network dashboard</em></a></li>
+          <li><a href="https://ayaan-os.onrender.com" target="_blank" rel="noopener noreferrer">AYAAN OS <em>AI hacker dashboard</em></a></li>
+          <li><a href="https://ayaankit-pro.onrender.com" target="_blank" rel="noopener noreferrer">AYAANKIT PRO <em>pentest toolkit</em></a></li>
+          <li><a href="https://mdayyuuu-arch.github.io/netguard-ai" target="_blank" rel="noopener noreferrer">NETGUARD AI <em>network dashboard</em></a></li>
         </ul>
       </div>
     </div>
@@ -167,7 +173,7 @@
   <svg class="on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
 </button>
 
-<noscript><p class="ns">Turn on JavaScript for the 3D rover. Everything else works. GitHub: mdayyuuu-arch</p></noscript>
+<noscript><p class="ns">Turn on JavaScript for the 3D AI core. Everything else works. GitHub: mdayyuuu-arch</p></noscript>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="app.js"></script>
