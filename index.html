@@ -1,281 +1,677 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Ayaan | H.A.R.T. Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00f3ff;
+            --blue: #0066ff;
+            --crimson: #ff003c;
+            --dark-bg: #02040a;
+            --glass: rgba(0, 18, 36, 0.65);
+        }
 
-  <title>Arc Reactor | Three.js</title>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+        body {
+            background-color: var(--dark-bg);
+            color: #e0f7ff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
 
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-    }
+        /* 3D WebGL Background Canvas */
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+        }
 
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-  </style>
+        /* Sci-Fi HUD Scanline Overlay */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            ), linear-gradient(
+                90deg,
+                rgba(255, 0, 0, 0.03),
+                rgba(0, 255, 0, 0.01),
+                rgba(0, 0, 255, 0.03)
+            );
+            background-size: 100% 3px, 6px 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Top HUD Navigation & Mode Switch */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+            background: linear-gradient(to bottom, rgba(2, 4, 10, 0.9), transparent);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            color: var(--cyan);
+            text-shadow: 0 0 10px var(--cyan);
+        }
+
+        .mode-btn {
+            background: transparent;
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            padding: 8px 18px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.2);
+        }
+
+        .mode-btn:hover {
+            background: var(--cyan);
+            color: #000;
+            box-shadow: 0 0 20px var(--cyan);
+        }
+
+        body.raone-mode .logo {
+            color: var(--crimson);
+            text-shadow: 0 0 12px var(--crimson);
+        }
+
+        body.raone-mode .mode-btn {
+            border-color: var(--crimson);
+            color: var(--crimson);
+            box-shadow: 0 0 12px rgba(255, 0, 60, 0.3);
+        }
+
+        body.raone-mode .mode-btn:hover {
+            background: var(--crimson);
+            color: #fff;
+            box-shadow: 0 0 20px var(--crimson);
+        }
+
+        /* Main Scrollable Portfolio Sections */
+        main {
+            position: relative;
+            z-index: 5;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 120px 8% 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            color: var(--cyan);
+            margin-bottom: 10px;
+        }
+
+        body.raone-mode .hero-tag {
+            color: var(--crimson);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.8rem);
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
+        }
+
+        body.raone-mode h1 {
+            text-shadow: 0 0 25px rgba(255, 0, 60, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            max-width: 550px;
+            line-height: 1.6;
+            color: #a3c6d9;
+            margin-bottom: 35px;
+        }
+
+        /* Holographic Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .holo-card {
+            background: var(--glass);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            backdrop-filter: blur(8px);
+            padding: 28px;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 15px;
+            height: 15px;
+            border-top: 2px solid var(--cyan);
+            border-left: 2px solid var(--cyan);
+        }
+
+        .holo-card::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 15px;
+            height: 15px;
+            border-bottom: 2px solid var(--cyan);
+            border-right: 2px solid var(--cyan);
+        }
+
+        body.raone-mode .holo-card {
+            border-color: rgba(255, 0, 60, 0.35);
+        }
+
+        body.raone-mode .holo-card::before,
+        body.raone-mode .holo-card::after {
+            border-color: var(--crimson);
+        }
+
+        .holo-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .holo-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .holo-card p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #b0d4e3;
+            margin-bottom: 18px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            font-family: 'Orbitron', sans-serif;
+            padding: 4px 10px;
+            background: rgba(0, 243, 255, 0.12);
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            color: var(--cyan);
+        }
+
+        body.raone-mode .tag {
+            background: rgba(255, 0, 60, 0.12);
+            border-color: rgba(255, 0, 60, 0.4);
+            color: var(--crimson);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-left: 4px solid var(--cyan);
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+
+        body.raone-mode .section-title {
+            border-left-color: var(--crimson);
+        }
+
+        .cta-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cta-links a {
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            padding: 12px 24px;
+            background: rgba(0, 243, 255, 0.15);
+            border: 1px solid var(--cyan);
+            transition: 0.3s;
+        }
+
+        .cta-links a:hover {
+            background: var(--cyan);
+            color: #000;
+        }
+
+        body.raone-mode .cta-links a {
+            background: rgba(255, 0, 60, 0.15);
+            border-color: var(--crimson);
+        }
+
+        body.raone-mode .cta-links a:hover {
+            background: var(--crimson);
+            color: #fff;
+        }
+
+        /* HUD Status Footer */
+        .hud-telemetry {
+            position: fixed;
+            bottom: 15px;
+            left: 5%;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: rgba(0, 243, 255, 0.7);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        body.raone-mode .hud-telemetry {
+            color: rgba(255, 0, 60, 0.8);
+        }
+    </style>
 </head>
-
 <body>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <div id="webgl-container"></div>
+    <div class="scanlines"></div>
 
-  <script>
-    // --------------------------------
-    // SCENE SETUP
-    // --------------------------------
+    <header>
+        <div class="logo">G.ONE // SYSTEM</div>
+        <button class="mode-btn" id="morphToggle">Protocol: G.ONE (Blue)</button>
+    </header>
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x000000);
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero">
+            <div class="hero-tag">H.A.R.T. NEURAL INTERFACE // INITIALIZED</div>
+            <h1>Mohammed Ayaan</h1>
+            <p class="subtitle">
+                Full-Stack Developer & Creative Technologist building high-performance web architectures, interactive 3D experiences, and intelligent software systems.
+            </p>
+            <div class="cta-links">
+                <a href="#projects">Initialize Projects</a>
+                <a href="https://linkedin.com/in/mohammed-ayaan01" target="_blank">LinkedIn Matrix</a>
+            </div>
+        </section>
 
-    const camera = new THREE.PerspectiveCamera(
-      60,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      100
-    );
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <h2 class="section-title">Core Modules // Projects</h2>
+            <p class="subtitle">Scroll down to observe real-time 3D particle morphing from Solid Cube Matrix to Humanoid Neural Core.</p>
+            
+            <div class="grid">
+                <div class="holo-card">
+                    <h3>01. Neural Web Engine</h3>
+                    <p>Real-time 3D WebGL interactive environment powered by custom particle shaders and dynamic physics simulation.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Three.js</span>
+                        <span class="tag">WebGL</span>
+                        <span class="tag">GLSL</span>
+                    </div>
+                </div>
 
-    camera.position.set(0, 0, 5);
+                <div class="holo-card">
+                    <h3>02. Cyber Security Vault</h3>
+                    <p>End-to-end encrypted authentication framework and real-time threat monitoring dashboard.</p>
+                    <div class="tech-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Cryptography</span>
+                    </div>
+                </div>
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: false
-    });
+                <div class="holo-card">
+                    <h3>03. AI Vision Assistant</h3>
+                    <p>Autonomous computer vision pipeline capable of real-time object tracking and gesture recognition.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">OpenCV</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, 2)
-    );
+        <!-- SKILLS & TELEMETRY -->
+        <section id="skills">
+            <h2 class="section-title">System Capabilities</h2>
+            <div class="grid">
+                <div class="holo-card">
+                    <h3>Frontend & 3D Graphics</h3>
+                    <p>HTML5, CSS3, JavaScript (ES6+), Three.js, React, Responsive HUD Interfaces, Canvas API.</p>
+                </div>
+                <div class="holo-card">
+                    <h3>Backend & Architecture</h3>
+                    <p>Node.js, Python, REST APIs, Cloud Deployment, Database Optimization, Git & GitHub Actions.</p>
+                </div>
+            </div>
+        </section>
+    </main>
 
-    document.body.appendChild(renderer.domElement);
+    <div class="hud-telemetry" id="telemetryText">
+        PARTICLES: 14,000 | STATE: G.ONE ASSEMBLY | SCROLL TO MORPH
+    </div>
 
-    // --------------------------------
-    // REACTOR GROUP
-    // --------------------------------
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-    const reactor = new THREE.Group();
-    scene.add(reactor);
+    <script>
+        // ==========================================
+        // 1. SCENE, CAMERA & RENDERER SETUP
+        // ==========================================
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x02040a, 0.035);
 
-    // --------------------------------
-    // MATERIALS
-    // --------------------------------
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 0.5, 9);
 
-    const coreMaterial = new THREE.MeshBasicMaterial({
-      color: 0x00dfff
-    });
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
 
-    const innerRingMaterial = new THREE.MeshBasicMaterial({
-      color: 0x00eaff,
-      wireframe: true
-    });
+        // ==========================================
+        // 2. RA.ONE / G.ONE PARTICLE MORPHING ENGINE
+        // ==========================================
+        const PARTICLE_COUNT = 14000;
+        const geometry = new THREE.BufferGeometry();
 
-    const outerRingMaterial = new THREE.MeshBasicMaterial({
-      color: 0x009dff
-    });
+        const currentPositions = new Float32Array(PARTICLE_COUNT * 3);
+        const cubePositions = new Float32Array(PARTICLE_COUNT * 3);
+        const humanoidPositions = new Float32Array(PARTICLE_COUNT * 3);
+        const scatteredPositions = new Float32Array(PARTICLE_COUNT * 3);
+        const randomOffsets = new Float32Array(PARTICLE_COUNT);
 
-    const glowMaterial = new THREE.MeshBasicMaterial({
-      color: 0x008cff,
-      transparent: true,
-      opacity: 0.12,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
+        // Helper: Generate point inside/on a 3D Cylinder/Limb
+        function setLimbPoint(idx, x1, y1, z1, x2, y2, z2, r1, r2) {
+            const t = Math.random();
+            const angle = Math.random() * Math.PI * 2;
+            const radius = (r1 * (1 - t) + r2 * t) * Math.sqrt(Math.random());
+            const cx = x1 + (x2 - x1) * t;
+            const cy = y1 + (y2 - y1) * t;
+            const cz = z1 + (z2 - z1) * t;
 
-    // --------------------------------
-    // CENTRAL ENERGY CORE
-    // --------------------------------
+            humanoidPositions[idx * 3] = cx + Math.cos(angle) * radius;
+            humanoidPositions[idx * 3 + 1] = cy + Math.sin(angle) * radius * 0.6;
+            humanoidPositions[idx * 3 + 2] = cz + Math.sin(angle) * radius;
+        }
 
-    const core = new THREE.Mesh(
-      new THREE.SphereGeometry(0.48, 48, 48),
-      coreMaterial
-    );
+        // Populate Target Geometries
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const i3 = i * 3;
+            randomOffsets[i] = Math.random() * Math.PI * 2;
 
-    reactor.add(core);
+            // --- TARGET A: SOLID DATA CUBE (Ra.One Cube Assembly) ---
+            const size = 2.6;
+            // Concentrate 70% on edges/surfaces, 30% inside core
+            if (Math.random() < 0.7) {
+                const face = Math.floor(Math.random() * 6);
+                const u = (Math.random() - 0.5) * size;
+                const v = (Math.random() - 0.5) * size;
+                const half = size / 2;
+                if (face === 0) { cubePositions[i3] = half; cubePositions[i3+1] = u; cubePositions[i3+2] = v; }
+                else if (face === 1) { cubePositions[i3] = -half; cubePositions[i3+1] = u; cubePositions[i3+2] = v; }
+                else if (face === 2) { cubePositions[i3] = u; cubePositions[i3+1] = half; cubePositions[i3+2] = v; }
+                else if (face === 3) { cubePositions[i3] = u; cubePositions[i3+1] = -half; cubePositions[i3+2] = v; }
+                else if (face === 4) { cubePositions[i3] = u; cubePositions[i3+1] = v; cubePositions[i3+2] = half; }
+                else { cubePositions[i3] = u; cubePositions[i3+1] = v; cubePositions[i3+2] = -half; }
+            } else {
+                cubePositions[i3] = (Math.random() - 0.5) * size;
+                cubePositions[i3+1] = (Math.random() - 0.5) * size;
+                cubePositions[i3+2] = (Math.random() - 0.5) * size;
+            }
 
-    // --------------------------------
-    // INNER ENERGY RING
-    // --------------------------------
+            // --- TARGET B: REALISTIC HUMANOID SILHOUETTE (G.One / Ra.One) ---
+            const part = Math.random();
+            if (part < 0.14) {
+                // Head & Helmet
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                const r = 0.52 * Math.cbrt(Math.random());
+                humanoidPositions[i3] = r * Math.sin(phi) * Math.cos(theta) * 0.85;
+                humanoidPositions[i3+1] = 2.35 + r * Math.cos(phi) * 1.1;
+                humanoidPositions[i3+2] = r * Math.sin(phi) * Math.sin(theta) * 0.95;
+            } else if (part < 0.48) {
+                // Chest & Torso (V-taper superhero proportions)
+                const t = Math.random(); // 0 = waist, 1 = shoulders
+                const y = 0.2 + t * 1.65;
+                const width = 0.55 + t * 0.55;
+                const depth = 0.32 + t * 0.22;
+                const angle = Math.random() * Math.PI * 2;
+                const rad = Math.sqrt(Math.random());
+                humanoidPositions[i3] = Math.cos(angle) * width * rad;
+                humanoidPositions[i3+1] = y;
+                humanoidPositions[i3+2] = Math.sin(angle) * depth * rad;
+            } else if (part < 0.63) {
+                // Left Arm
+                setLimbPoint(i, -1.15, 1.75, 0, -1.65, 0.15, 0.25, 0.26, 0.16);
+            } else if (part < 0.78) {
+                // Right Arm
+                setLimbPoint(i, 1.15, 1.75, 0, 1.65, 0.15, 0.25, 0.26, 0.16);
+            } else if (part < 0.89) {
+                // Left Leg
+                setLimbPoint(i, -0.42, 0.2, 0, -0.55, -2.3, 0.1, 0.32, 0.18);
+            } else {
+                // Right Leg
+                setLimbPoint(i, 0.42, 0.2, 0, 0.55, -2.3, -0.1, 0.32, 0.18);
+            }
 
-    const innerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.8, 0.07, 16, 100),
-      innerRingMaterial
-    );
+            // --- TARGET C: SCATTERED NEURAL SWARM ---
+            const sRad = 4 + Math.random() * 7;
+            const sTheta = Math.random() * Math.PI * 2;
+            const sPhi = Math.acos(2 * Math.random() - 1);
+            scatteredPositions[i3] = sRad * Math.sin(sPhi) * Math.cos(sTheta);
+            scatteredPositions[i3+1] = sRad * Math.cos(sPhi);
+            scatteredPositions[i3+2] = sRad * Math.sin(sPhi) * Math.sin(sTheta);
 
-    reactor.add(innerRing);
+            // Initial Position = Cube
+            currentPositions[i3] = cubePositions[i3];
+            currentPositions[i3+1] = cubePositions[i3+1];
+            currentPositions[i3+2] = cubePositions[i3+2];
+        }
 
-    // --------------------------------
-    // OUTER ENERGY RING
-    // --------------------------------
+        geometry.setAttribute('position', new THREE.BufferAttribute(currentPositions, 3));
 
-    const outerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.2, 0.035, 12, 120),
-      outerRingMaterial
-    );
+        // Create Glowing Soft Particle Texture via Canvas
+        function createParticleTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 32;
+            canvas.height = 32;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            grad.addColorStop(0.3, 'rgba(200, 245, 255, 0.8)');
+            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 32, 32);
+            return new THREE.CanvasTexture(canvas);
+        }
 
-    reactor.add(outerRing);
+        const particleMaterial = new THREE.PointsMaterial({
+            size: 0.075,
+            map: createParticleTexture(),
+            color: 0x00f3ff,
+            transparent: true,
+            opacity: 0.9,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
 
-    // --------------------------------
-    // ENERGY GLOW
-    // --------------------------------
+        const particleSystem = new THREE.Points(geometry, particleMaterial);
+        // Position model slightly to the right on desktop so text stays readable
+        particleSystem.position.x = window.innerWidth > 768 ? 2.2 : 0;
+        scene.add(particleSystem);
 
-    const innerGlow = new THREE.Mesh(
-      new THREE.TorusGeometry(0.8, 0.2, 16, 100),
-      glowMaterial
-    );
+        // ==========================================
+        // 3. H.A.R.T. CHEST CORE GLOW
+        // ==========================================
+        const hartGeometry = new THREE.SphereGeometry(0.22, 24, 24);
+        const hartMaterial = new THREE.MeshBasicMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0
+        });
+        const hartCore = new THREE.Mesh(hartGeometry, hartMaterial);
+        hartCore.position.set(0, 1.35, 0.35);
+        particleSystem.add(hartCore);
 
-    reactor.add(innerGlow);
+        // ==========================================
+        // 4. INTERACTIVITY: SCROLL MORPH & THEME TOGGLE
+        // ==========================================
+        let scrollProgress = 0;
+        window.addEventListener('scroll', () => {
+            const maxScroll = document.body.scrollHeight - window.innerHeight;
+            scrollProgress = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+        });
 
-    const outerGlow = new THREE.Mesh(
-      new THREE.TorusGeometry(1.2, 0.15, 16, 100),
-      glowMaterial
-    );
+        // Mouse Parallax Interaction
+        let mouseX = 0;
+        let mouseY = 0;
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
 
-    reactor.add(outerGlow);
+        // G.One (Blue) vs Ra.One (Red) Switch
+        let isRaOne = false;
+        const morphBtn = document.getElementById('morphToggle');
+        const logoText = document.querySelector('.logo');
+        const telemetryText = document.getElementById('telemetryText');
 
-    // --------------------------------
-    // RADIAL ENERGY SPOKES
-    // --------------------------------
+        morphBtn.addEventListener('click', () => {
+            isRaOne = !isRaOne;
+            document.body.classList.toggle('raone-mode', isRaOne);
 
-    const spokes = [];
+            if (isRaOne) {
+                particleMaterial.color.setHex(0xff003c);
+                hartMaterial.color.setHex(0xff3366);
+                morphBtn.textContent = 'Protocol: RA.ONE (Crimson)';
+                logoText.textContent = 'RA.ONE // VIRUS';
+                telemetryText.textContent = 'PARTICLES: 14,000 | STATE: RA.ONE OVERRIDE | DANGER';
+            } else {
+                particleMaterial.color.setHex(0x00f3ff);
+                hartMaterial.color.setHex(0xffffff);
+                morphBtn.textContent = 'Protocol: G.ONE (Blue)';
+                logoText.textContent = 'G.ONE // SYSTEM';
+                telemetryText.textContent = 'PARTICLES: 14,000 | STATE: G.ONE ASSEMBLY | ONLINE';
+            }
+        });
 
-    for (let i = 0; i < 8; i++) {
-      const angle = (i / 8) * Math.PI * 2;
+        // ==========================================
+        // 5. REAL-TIME ANIMATION & MORPH LOOP
+        // ==========================================
+        const clock = new THREE.Clock();
 
-      const spoke = new THREE.Mesh(
-        new THREE.BoxGeometry(0.8, 0.045, 0.045),
-        new THREE.MeshBasicMaterial({
-          color: 0x00dfff
-        })
-      );
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+            const posAttr = geometry.attributes.position;
+            const posArray = posAttr.array;
 
-      spoke.position.x = Math.cos(angle) * 0.85;
-      spoke.position.y = Math.sin(angle) * 0.85;
-      spoke.rotation.z = angle;
+            // Morph stages based on scroll:
+            // 0.0 -> 0.5 : Cube morphs into Humanoid
+            // 0.5 -> 1.0 : Humanoid expands into Energy Swarm & Reforms
+            const morphToHuman = Math.min(scrollProgress * 2.2, 1);
+            const scatterFactor = Math.max((scrollProgress - 0.55) * 2.2, 0);
 
-      reactor.add(spoke);
-      spokes.push(spoke);
-    }
+            // Show H.A.R.T. core when humanoid forms
+            hartMaterial.opacity = morphToHuman * (1 - scatterFactor) * (0.75 + Math.sin(elapsedTime * 6) * 0.25);
 
-    // --------------------------------
-    // ENERGY PARTICLES
-    // --------------------------------
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                const i3 = i * 3;
+                const offset = randomOffsets[i];
 
-    const particleCount = 180;
-    const particlePositions = [];
+                // Interpolate Cube -> Humanoid
+                let tx = cubePositions[i3] + (humanoidPositions[i3] - cubePositions[i3]) * morphToHuman;
+                let ty = cubePositions[i3+1] + (humanoidPositions[i3+1] - cubePositions[i3+1]) * morphToHuman;
+                let tz = cubePositions[i3+2] + (humanoidPositions[i3+2] - cubePositions[i3+2]) * morphToHuman;
 
-    for (let i = 0; i < particleCount; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const radius = 1.35 + Math.random() * 0.55;
+                // Interpolate -> Energy Swarm at bottom of page
+                if (scatterFactor > 0) {
+                    tx += (scatteredPositions[i3] - tx) * scatterFactor;
+                    ty += (scatteredPositions[i3+1] - ty) * scatterFactor;
+                    tz += (scatteredPositions[i3+2] - tz) * scatterFactor;
+                }
 
-      particlePositions.push(
-        Math.cos(angle) * radius,
-        Math.sin(angle) * radius,
-        (Math.random() - 0.5) * 0.25
-      );
-    }
+                // Live digital vibration / magnetic assembly jitter
+                const pulse = Math.sin(elapsedTime * 3 + offset) * 0.025;
+                tx += pulse;
+                ty += Math.cos(elapsedTime * 2.5 + offset) * 0.025;
 
-    const particleGeometry = new THREE.BufferGeometry();
+                // Smoothly ease current particle positions toward target
+                posArray[i3] += (tx - posArray[i3]) * 0.08;
+                posArray[i3+1] += (ty - posArray[i3+1]) * 0.08;
+                posArray[i3+2] += (tz - posArray[i3+2]) * 0.08;
+            }
 
-    particleGeometry.setAttribute(
-      "position",
-      new THREE.Float32BufferAttribute(
-        particlePositions,
-        3
-      )
-    );
+            posAttr.needsUpdate = true;
 
-    const particleMaterial = new THREE.PointsMaterial({
-      color: 0x00cfff,
-      size: 0.025,
-      transparent: true,
-      opacity: 0.8,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
+            // Continuous rotation + mouse parallax
+            particleSystem.rotation.y = elapsedTime * 0.35 + mouseX * 0.5;
+            particleSystem.rotation.x = mouseY * 0.25;
 
-    const particles = new THREE.Points(
-      particleGeometry,
-      particleMaterial
-    );
+            renderer.render(scene, camera);
+        }
 
-    reactor.add(particles);
+        animate();
 
-    // --------------------------------
-    // ANIMATION
-    // --------------------------------
-
-    const clock = new THREE.Clock();
-
-    function animate() {
-      requestAnimationFrame(animate);
-
-      const time = clock.getElapsedTime();
-
-      // Ring rotation
-      innerRing.rotation.z = time * 0.45;
-      outerRing.rotation.z = -time * 0.25;
-
-      // Glow rotation
-      innerGlow.rotation.z = -time * 0.3;
-      outerGlow.rotation.z = time * 0.2;
-
-      // Particle movement
-      particles.rotation.z = time * 0.08;
-
-      // Core energy pulse
-      const pulse = 1 + Math.sin(time * 3) * 0.08;
-      core.scale.setScalar(pulse);
-
-      // Spoke energy pulse
-      spokes.forEach((spoke, index) => {
-        const energy =
-          1 + Math.sin(time * 4 + index) * 0.15;
-
-        spoke.scale.y = energy;
-      });
-
-      renderer.render(scene, camera);
-    }
-
-    animate();
-
-    // --------------------------------
-    // RESPONSIVE SCREEN
-    // --------------------------------
-
-    window.addEventListener("resize", () => {
-      camera.aspect =
-        window.innerWidth / window.innerHeight;
-
-      camera.updateProjectionMatrix();
-
-      renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
-      );
-
-      renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, 2)
-      );
-    });
-
-  </script>
-
+        // Responsive Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            particleSystem.position.x = window.innerWidth > 768 ? 2.2 : 0;
+        });
+    </script>
 </body>
 </html>
