@@ -1,197 +1,213 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b0907">
-<title>Mohammed Ayaan | AI Engineer & Ethical Hacker</title>
-<meta name="description" content="Mohammed Ayaan: full stack AI engineer, ethical hacker and founder of Mech Fusion. 3rd year ME student at MCET Hyderabad, building everything from an Android phone.">
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOHAMMED AYAAN — AI Engineer × Ethical Hacker</title>
+<meta name="description" content="Mohammed Ayaan — Full-Stack AI Engineer, Ethical Hacker & Founder of Mech Fusion. Mechanical Engineering @ MCET Hyderabad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304060d'/%3E%3Cpath d='M8 24V8l8 10 8-10v16' stroke='%2361dff2' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><pre id="bootlog"></pre></div>
-<canvas id="stage" aria-hidden="true"></canvas>
-<div class="shade" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="vig" aria-hidden="true"></div>
-<div class="grade" aria-hidden="true"></div>
-<div class="bars" aria-hidden="true"><i></i><i></i></div>
-<div id="cursor" aria-hidden="true"></div>
 
-<header class="top">
-  <a class="mark" href="#top">AYAAN.SYS</a>
-  <p class="state" aria-hidden="true"><i></i><span>Online</span><span class="clock" id="clock">--:--:--</span></p>
-  <nav aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#credentials">Certificates</a>
-    <a href="#links">Links</a>
-    <a href="#connect">Connect</a>
+<!-- ===== PRELOADER / BOOT SEQUENCE ===== -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-logo">AYAAN_OS <span>v3.0</span></div>
+    <div class="boot-term" id="boot-term"></div>
+    <div class="boot-bar"><div class="boot-fill" id="boot-fill"></div></div>
+    <div class="boot-skip">click to skip</div>
+  </div>
+</div>
+
+<!-- ===== ATMOSPHERE LAYERS ===== -->
+<div class="fx-scanlines" aria-hidden="true"></div>
+<div class="fx-grain" aria-hidden="true"></div>
+<div class="fx-vignette" aria-hidden="true"></div>
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<!-- ===== CURSOR ===== -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- ===== 3D CANVAS ===== -->
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" data-hover>AYAAN<span>_OS</span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#whoami" data-hover><i>01</i>WHOAMI</a>
+    <a href="#certs" data-hover><i>02</i>CERTS</a>
+    <a href="#arsenal" data-hover><i>03</i>ARSENAL</a>
+    <a href="#contact" data-hover><i>04</i>CONTACT</a>
   </nav>
+  <div class="nav-status"><span class="pulse"></span>ONLINE</div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <p class="loc"><i></i>Online from MCET Hyderabad</p>
-    <h1 data-text="AYAAN">AYAAN</h1>
-    <p class="full">Mohammed Ayaan, full stack AI engineer</p>
-    <p class="roles">Ethical hacker. AI builder. Founder of Mech Fusion.</p>
-    <p class="intro">3rd year ME student at MCET Hyderabad. Building AI tools, hunting bugs, creating assistive tech, all from an Android phone. No laptop. No excuses. Just code.</p>
-    <div class="actions">
-      <a class="btn" href="#projects">View projects</a>
-      <a class="btn alt" href="#about">About me</a>
-      <a class="btn alt" href="#links">All links</a>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-hud hud-tl" aria-hidden="true">LAT 17.3850° N<br>LON 78.4867° E<br>HYD // IN</div>
+    <div class="hero-hud hud-tr" aria-hidden="true">THREAT LEVEL<br><b>ZERO — I AM THE THREAT</b></div>
+    <div class="hero-hud hud-bl" aria-hidden="true">CORE TEMP 36.6°C<br>NEURAL LINK STABLE</div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">// SYSTEM BREACHED — WELCOME INSIDE MY MIND</p>
+      <h1 class="hero-title">
+        <span class="ht-line"><span class="ht-inner" data-glitch>MOHAMMED</span></span>
+        <span class="ht-line"><span class="ht-inner ht-accent" data-glitch>AYAAN</span></span>
+      </h1>
+      <div class="hero-role">
+        <span class="prompt">&gt;_</span>
+        <span id="typed-role"></span><span class="caret"></span>
+      </div>
+      <div class="hero-cta">
+        <a href="#arsenal" class="btn btn-solid" data-hover>VIEW ARSENAL</a>
+        <a href="#contact" class="btn btn-ghost" data-hover>ESTABLISH UPLINK</a>
+      </div>
     </div>
-    <dl class="readout">
-      <div><dt>Device</dt><dd>Android phone</dd></div>
-      <div><dt>IDE</dt><dd>Termux</dd></div>
-      <div><dt>Hosting</dt><dd>Render + GitHub Pages</dd></div>
-      <div><dt>Motto</dt><dd>No laptop. No excuses. Just build.</dd></div>
-    </dl>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span>SCROLL TO DECRYPT</span>
+      <div class="hero-scroll-line"><i></i></div>
+    </div>
   </section>
 
-  <section id="about" class="sheet">
-    <h2>About me</h2>
-    <p class="about">I'm Mohammed Ayaan, a 3rd year Mechanical Engineering student at MCET Hyderabad (batch 2024-28). I build AI tools, hunt bugs and make assistive tech, and I do all of it from an Android phone with Termux. No laptop.</p>
-    <p class="about">I founded Mech Fusion, a student club for robotics, 3D printing and CAD. On the security side I'm in the top 4% worldwide on TryHackMe and I hunt on HackerOne and Bugcrowd. I also hold AWS and GCP certifications.</p>
-    <p class="about">I'm self-taught and I build with whatever I have. Every project here was written and deployed from my phone.</p>
-    <ul class="certs">
-      <li><b>Studying</b><span>Mechanical Engineering, MCET Hyderabad</span></li>
-      <li><b>Founder</b><span>Mech Fusion, robotics, 3D printing, CAD</span></li>
-      <li><b>Security</b><span>TryHackMe top 4%, HackerOne, Bugcrowd</span></li>
-      <li><b>Cloud</b><span>AWS and GCP certified</span></li>
-    </ul>
-  </section>
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track">
+      <span>ARTIFICIAL INTELLIGENCE <b>×</b> ETHICAL HACKING <b>×</b> COMPUTER VISION <b>×</b> MECHANICAL ENGINEERING <b>×</b> FULL-STACK DEV <b>×</b>&nbsp;</span>
+    </div>
+  </div>
 
-  <section id="projects" class="sheet">
-    <h2>What I've built</h2>
-    <p class="note">Ten builds. Every one was written and deployed from the phone. Tap a card to open it.</p>
-    <ul class="deck">
-      <li class="card">
-        <div class="head"><h3><a class="stretch" href="https://ayaan-os.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="AYAAN OS, open live app">AYAAN OS</a></h3><span class="st live">Live</span></div>
-        <p>Full-stack AI hacker dashboard with four modules: AI Roaster, Recon Engine, Money Tracker and Meme Forge. Built in Termux, powered by Groq LLaMA 3.3 70B.</p>
-        <p class="stack">React, Node.js, Groq AI, Render</p>
-        <span class="go" aria-hidden="true">Open live app</span>
-      </li>
-      <li class="card">
-        <div class="head"><h3><a class="stretch" href="https://mdayyuuu-arch.github.io/netguard-ai" target="_blank" rel="noopener noreferrer" aria-label="NETGUARD AI, open live dashboard">NETGUARD AI</a></h3><span class="st live">Live</span></div>
-        <p>ML-powered network security dashboard. Real-time packet capture with tshark, anomaly detection and live traffic monitoring.</p>
-        <p class="stack">Python, ML, tshark</p>
-        <span class="go" aria-hidden="true">Open live dashboard</span>
-      </li>
-      <li class="card">
-        <div class="head"><h3><a class="stretch" href="https://github.com/mdayyuuu-arch/reconify" target="_blank" rel="noopener noreferrer" aria-label="RECONIFY, view on GitHub">RECONIFY</a></h3><span class="st live">Live</span></div>
-        <p>Lightweight OSINT recon tool. Subdomain enumeration, tech stack fingerprinting and breach exposure checks from a single CLI command.</p>
-        <p class="stack">Python, OSINT, CLI</p>
-        <span class="go" aria-hidden="true">View on GitHub</span>
-      </li>
-      <li class="card">
-        <div class="head"><h3><a class="stretch" href="https://ayaankit-pro.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="AYAANKIT PRO, open live tool">AYAANKIT PRO</a></h3><span class="st live">Live</span></div>
-        <p>SaaS pentesting toolkit: port scanner, vulnerability checker, DNS and SSL tools, subdomain finder and a PDF report generator.</p>
-        <p class="stack">Python, Flask, Render</p>
-        <span class="go" aria-hidden="true">Open live tool</span>
-      </li>
-      <li class="card">
-        <div class="head"><h3>FRIDAY AI ASSISTANT</h3><span class="st live">Live</span></div>
-        <p>Iron Man inspired assistant. React and Claude API with Gmail and Calendar integration, a HUD interface and voice support.</p>
-        <p class="stack">React, Claude API, MCP</p>
-      </li>
-      <li class="card">
-        <div class="head"><h3><a class="stretch" href="https://github.com/mdayyuuu-arch/udhaari-tracker" target="_blank" rel="noopener noreferrer" aria-label="UDHAARI TRACKER, view on GitHub">UDHAARI TRACKER</a></h3><span class="st live">Live</span></div>
-        <p>Friend debt tracker with WhatsApp reminder automation, a JSON ledger and a pending amount tracker.</p>
-        <p class="stack">Python, automation, CLI</p>
-        <span class="go" aria-hidden="true">View on GitHub</span>
-      </li>
-      <li class="card">
-        <div class="head"><h3>FIRE DETECTION</h3><span class="st live">Live</span></div>
-        <p>Real-time fire detection with computer vision, deployed on Kaggle from the phone. Analyses video streams with an ML model.</p>
-        <p class="stack">Python, OpenCV, Kaggle</p>
-      </li>
-      <li class="card">
-        <div class="head"><h3>LANE DETECTION</h3><span class="st live">Live</span></div>
-        <p>Autonomous vehicle lane detection. Processes road footage in real time to find lane markings.</p>
-        <p class="stack">Python, OpenCV, NumPy</p>
-      </li>
-      <li class="card">
-        <div class="head"><h3>CROWD DETECTION</h3><span class="st build">Building</span></div>
-        <p>AI crowd density detection for public safety. A deep learning model for real-time crowd level monitoring.</p>
-        <p class="stack">Python, OpenCV, deep learning</p>
-      </li>
-      <li class="card">
-        <div class="head"><h3>SMART WALKING STICK</h3><span class="st idea">Startup</span></div>
-        <p>IoT walking stick for visually impaired people. ESP32 obstacle detection with haptic feedback, designed for rural India.</p>
-        <p class="stack">ESP32, IoT, Arduino</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="credentials" class="sheet">
-    <h2>Certificates</h2>
-    <ul class="certs">
-      <li><b>NPTEL, Ethics in Engineering</b><span>NPTEL, IIT, 2026</span></li>
-      <li><b>AWS Cloud Development</b><span>Amazon Web Services, 2026</span></li>
-      <li><b>Python Programming</b><span>Amazon Web Services, 2026</span></li>
-      <li><b>Tata Data Visualisation</b><span>Forage, Tata Group, 2026</span></li>
-      <li><b>Tata iQ GenAI</b><span>Forage, Tata iQ, 2026</span></li>
-      <li><b>CNC Programming</b><span>MCET Hyderabad, 2025</span></li>
-      <li><b>GitHub Student Pack</b><span>GitHub Education, 2026</span></li>
-    </ul>
-    <p class="note">Also: TryHackMe top 4% worldwide, with active accounts on HackerOne and Bugcrowd.</p>
-  </section>
-
-  <section id="links" class="sheet">
-    <h2>All links</h2>
-    <div class="linkgrid">
-      <div class="card">
-        <h3>Profiles</h3>
-        <ul>
-          <li><a href="https://github.com/mdayyuuu-arch" target="_blank" rel="noopener noreferrer">GitHub <em>mdayyuuu-arch</em></a></li>
-          <li><a href="https://instagram.com/ayaan_0799" target="_blank" rel="noopener noreferrer">Instagram <em>ayaan_0799</em></a></li>
-          <li><a href="https://linkedin.com/in/mohammed-ayaan01" target="_blank" rel="noopener noreferrer">LinkedIn <em>Mohammed Ayaan</em></a></li>
-          <li><a href="https://fiverr.com/nomeanno" target="_blank" rel="noopener noreferrer">Fiverr <em>nomeanno</em></a></li>
-        </ul>
+  <!-- ===== WHOAMI ===== -->
+  <section class="section" id="whoami">
+    <p class="label reveal">[ 01 // WHOAMI ]</p>
+    <h2 class="split-hover reveal" data-split>Part human. Part machine. Fully obsessed.</h2>
+    <div class="whoami-grid">
+      <div class="whoami-text reveal">
+        <p>I'm <b>Mohammed Ayaan</b> — 3rd-year Mechanical Engineering student at <b>MCET, Hyderabad</b>, founder of the <b>Mech Fusion</b> club, full-stack AI engineer and ethical hacker by obsession.</p>
+        <p>By day I study machines — gears, thermodynamics, design. By night I build them in code: AI systems, security tools and computer vision projects, straight from my Android when that's all I have. Two worlds, one engineer.</p>
+        <p class="whoami-sign">— ayaan@mech_fusion:~$ <span class="prompt">sudo make the future</span></p>
       </div>
-      <div class="card">
-        <h3>Security</h3>
-        <ul>
-          <li><a href="https://tryhackme.com/p/pvt1iamayaan" target="_blank" rel="noopener noreferrer">TryHackMe <em>top 4% global</em></a></li>
-          <li><a href="https://bugcrowd.com" target="_blank" rel="noopener noreferrer">Bugcrowd <em>Mohammed Ayaan</em></a></li>
-          <li><a href="https://hackerone.com" target="_blank" rel="noopener noreferrer">HackerOne <em>Mohammed Ayaan</em></a></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Live projects</h3>
-        <ul>
-          <li><a href="https://ayaan-os.onrender.com" target="_blank" rel="noopener noreferrer">AYAAN OS <em>AI hacker dashboard</em></a></li>
-          <li><a href="https://ayaankit-pro.onrender.com" target="_blank" rel="noopener noreferrer">AYAANKIT PRO <em>pentest toolkit</em></a></li>
-          <li><a href="https://mdayyuuu-arch.github.io/netguard-ai" target="_blank" rel="noopener noreferrer">NETGUARD AI <em>network dashboard</em></a></li>
-        </ul>
+      <div class="whoami-stats reveal">
+        <div class="stat"><b><span class="count" data-count="17">0</span>+</b><span>public repos<br>engineered</span></div>
+        <div class="stat"><b><span class="count" data-count="5">0</span></b><span>flagship<br>builds</span></div>
+        <div class="stat"><b>TOP <span class="count" data-count="4">0</span>%</b><span>TryHackMe<br>global rank</span></div>
+        <div class="stat"><b>YEAR <span class="count" data-count="3">0</span></b><span>mech engg<br>@ MCET</span></div>
       </div>
     </div>
   </section>
 
-  <section id="connect" class="sheet last">
-    <h2>Let's build</h2>
-    <p class="note">Open for collaborations, bug bounty partnerships and freelance work.</p>
-    <div class="actions">
-      <button class="btn" id="showMail" type="button" data-u="mdayaan0702" data-d="gmail.com">Show email</button>
-      <button class="btn alt" id="showTel" type="button" data-n="+91 94931 64475">Show phone</button>
+  <!-- ===== CERTS ===== -->
+  <section class="section" id="certs">
+    <p class="label reveal">[ 02 // CERTIFIED WEAPONS ]</p>
+    <h2 class="split-hover reveal" data-split>Proof I know my firepower.</h2>
+    <div class="cert-list">
+      <div class="cert reveal" data-hover>
+        <span class="cert-idx">C-01</span>
+        <div class="cert-body"><h3>Amazon Web Services</h3><p>Cloud architecture, deployment & infrastructure</p></div>
+        <span class="cert-tag">AWS</span>
+      </div>
+      <div class="cert reveal" data-hover>
+        <span class="cert-idx">C-02</span>
+        <div class="cert-body"><h3>Google Cloud Platform</h3><p>Cloud engineering & scalable systems</p></div>
+        <span class="cert-tag">GCP</span>
+      </div>
+      <div class="cert reveal" data-hover>
+        <span class="cert-idx">C-03</span>
+        <div class="cert-body"><h3>TryHackMe — Top 4% Global</h3><p>Offensive security, recon, exploitation & CTF rooms</p></div>
+        <span class="cert-tag cert-tag-hot">ELITE</span>
+      </div>
+      <div class="cert reveal" data-hover>
+        <span class="cert-idx">C-04</span>
+        <div class="cert-body"><h3>Product Management <em class="new-badge">NEW</em></h3><p>NPTEL certified — building products people actually need</p></div>
+        <span class="cert-tag">NPTEL</span>
+      </div>
     </div>
-    <p class="fine">Static site. No cookies, no trackers, no forms, no third-party scripts.</p>
   </section>
+
+  <!-- ===== ARSENAL / PROJECTS ===== -->
+  <section class="section" id="arsenal">
+    <p class="label reveal">[ 03 // THE ARSENAL ]</p>
+    <h2 class="split-hover reveal" data-split>Weapons built in the lab.</h2>
+    <div class="proj-list">
+      <a class="proj reveal" href="https://github.com/mdayyuuu-arch/ayaan-os" target="_blank" rel="noopener" data-hover>
+        <span class="proj-idx">P.01</span>
+        <div class="proj-main"><h3>AYAAN OS</h3><p>A personal operating system experiment — my digital universe, built from scratch.</p></div>
+        <div class="proj-tags"><span>JavaScript</span><span>OS</span></div>
+        <span class="proj-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/mdayyuuu-arch/netguard-ai" target="_blank" rel="noopener" data-hover>
+        <span class="proj-idx">P.02</span>
+        <div class="proj-main"><h3>NETGUARD AI</h3><p>AI-powered network guardian that watches traffic and flags intruders.</p></div>
+        <div class="proj-tags"><span>AI</span><span>Security</span></div>
+        <span class="proj-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/mdayyuuu-arch/ayaankit-pro" target="_blank" rel="noopener" data-hover>
+        <span class="proj-idx">P.03</span>
+        <div class="proj-main"><h3>AYAANKIT PRO</h3><p>My ethical security toolkit — recon, analysis and hardening in one arsenal.</p></div>
+        <div class="proj-tags"><span>Python</span><span>Toolkit</span></div>
+        <span class="proj-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/mdayyuuu-arch/reconify" target="_blank" rel="noopener" data-hover>
+        <span class="proj-idx">P.04</span>
+        <div class="proj-main"><h3>RECONIFY</h3><p>Automated reconnaissance engine — map the target before the strike.</p></div>
+        <div class="proj-tags"><span>Python</span><span>Recon</span></div>
+        <span class="proj-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="proj reveal" href="https://github.com/mdayyuuu-arch/udhaari-tracker" target="_blank" rel="noopener" data-hover>
+        <span class="proj-idx">P.05</span>
+        <div class="proj-main"><h3>UDHAARI TRACKER</h3><p>Every rupee accounted — track udhaaris before friendships get expensive.</p></div>
+        <div class="proj-tags"><span>Python</span><span>Finance</span></div>
+        <span class="proj-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section section-contact" id="contact">
+    <p class="label reveal">[ 04 // ESTABLISH UPLINK ]</p>
+    <h2 class="contact-title reveal" data-split>LET'S BUILD<br>SOMETHING <span class="ht-accent">DANGEROUS.</span></h2>
+    <p class="contact-sub reveal">Open to collaborations, internships, CTF teams & ambitious ideas.</p>
+    <div class="contact-grid reveal">
+      <a class="contact-row" href="https://github.com/mdayyuuu-arch" target="_blank" rel="noopener" data-hover>
+        <span class="cr-key">GITHUB</span><span class="cr-val">@mdayyuuu-arch</span><span class="cr-go">→</span>
+      </a>
+      <a class="contact-row" href="https://www.linkedin.com/in/mohammed-ayaan01" target="_blank" rel="noopener" data-hover>
+        <span class="cr-key">LINKEDIN</span><span class="cr-val">/mohammed-ayaan01</span><span class="cr-go">→</span>
+      </a>
+      <a class="contact-row" href="https://tryhackme.com/p/pvt1iamayaan" target="_blank" rel="noopener" data-hover>
+        <span class="cr-key">TRYHACKME</span><span class="cr-val">@pvt1iamayaan</span><span class="cr-go">→</span>
+      </a>
+      <button class="contact-row" id="copy-email" data-copy="YOUR-EMAIL-HERE" data-hover type="button">
+        <span class="cr-key">EMAIL</span><span class="cr-val">[ EMAIL — placeholder ]</span><span class="cr-go" id="email-go">⧉</span>
+      </button>
+      <button class="contact-row" id="copy-phone" data-copy="YOUR-PHONE-HERE" data-hover type="button">
+        <span class="cr-key">PHONE</span><span class="cr-val">[ PHONE — placeholder ]</span><span class="cr-go" id="phone-go">⧉</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 MOHAMMED AYAAN</span>
+    <span class="footer-mid">BUILT WITH OBSESSION IN HYDERABAD</span>
+    <a href="#top" data-hover>REBOOT ↑</a>
+  </footer>
+
 </main>
 
-<audio id="bgMusic" loop preload="none"><source src="bgm.mp3" type="audio/mpeg"></audio>
-<button id="musicToggle" class="music" type="button" aria-label="Play background music" aria-pressed="false">
-  <svg class="off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-  <svg class="on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-</button>
-
-<noscript><p class="ns">Turn on JavaScript for the 3D rover. Everything else works. GitHub: mdayyuuu-arch</p></noscript>
-<script src="vendor/gsap.min.js"></script>
-<script src="bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
