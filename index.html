@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050102">
+<meta name="theme-color" content="#0b0907">
 <title>Mohammed Ayaan | AI Engineer & Ethical Hacker</title>
 <meta name="description" content="Mohammed Ayaan: full stack AI engineer, ethical hacker and founder of Mech Fusion. 3rd year ME student at MCET Hyderabad, building everything from an Android phone.">
 <link rel="stylesheet" href="style.css">
@@ -14,14 +14,18 @@
 <body>
 <div id="boot" aria-hidden="true"><pre id="bootlog"></pre></div>
 <canvas id="stage" aria-hidden="true"></canvas>
-<div class="scan" aria-hidden="true"></div>
-<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="shade" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+<div class="grade" aria-hidden="true"></div>
+<div class="bars" aria-hidden="true"><i></i><i></i></div>
 <div id="cursor" aria-hidden="true"></div>
 
 <header class="top">
   <a class="mark" href="#top">AYAAN.SYS</a>
   <p class="state" aria-hidden="true"><i></i><span>Online</span><span class="clock" id="clock">--:--:--</span></p>
   <nav aria-label="Sections">
+    <a href="#about">About</a>
     <a href="#projects">Projects</a>
     <a href="#credentials">Certificates</a>
     <a href="#links">Links</a>
@@ -34,11 +38,11 @@
     <p class="loc"><i></i>Online from MCET Hyderabad</p>
     <h1 data-text="AYAAN">AYAAN</h1>
     <p class="full">Mohammed Ayaan, full stack AI engineer</p>
-    <p class="threat" aria-hidden="true">Player 1 <b>Mohammed Ayaan</b> Status <b>Unstoppable</b></p>
     <p class="roles">Ethical hacker. AI builder. Founder of Mech Fusion.</p>
     <p class="intro">3rd year ME student at MCET Hyderabad. Building AI tools, hunting bugs, creating assistive tech, all from an Android phone. No laptop. No excuses. Just code.</p>
     <div class="actions">
       <a class="btn" href="#projects">View projects</a>
+      <a class="btn alt" href="#about">About me</a>
       <a class="btn alt" href="#links">All links</a>
     </div>
     <dl class="readout">
@@ -47,6 +51,19 @@
       <div><dt>Hosting</dt><dd>Render + GitHub Pages</dd></div>
       <div><dt>Motto</dt><dd>No laptop. No excuses. Just build.</dd></div>
     </dl>
+  </section>
+
+  <section id="about" class="sheet">
+    <h2>About me</h2>
+    <p class="about">I'm Mohammed Ayaan, a 3rd year Mechanical Engineering student at MCET Hyderabad (batch 2024-28). I build AI tools, hunt bugs and make assistive tech, and I do all of it from an Android phone with Termux. No laptop.</p>
+    <p class="about">I founded Mech Fusion, a student club for robotics, 3D printing and CAD. On the security side I'm in the top 4% worldwide on TryHackMe and I hunt on HackerOne and Bugcrowd. I also hold AWS and GCP certifications.</p>
+    <p class="about">I'm self-taught and I build with whatever I have. Every project here was written and deployed from my phone.</p>
+    <ul class="certs">
+      <li><b>Studying</b><span>Mechanical Engineering, MCET Hyderabad</span></li>
+      <li><b>Founder</b><span>Mech Fusion, robotics, 3D printing, CAD</span></li>
+      <li><b>Security</b><span>TryHackMe top 4%, HackerOne, Bugcrowd</span></li>
+      <li><b>Cloud</b><span>AWS and GCP certified</span></li>
+    </ul>
   </section>
 
   <section id="projects" class="sheet">
@@ -173,9 +190,8 @@
   <svg class="on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
 </button>
 
-<noscript><p class="ns">Turn on JavaScript for the 3D AI core. Everything else works. GitHub: mdayyuuu-arch</p></noscript>
-<script src="vendor/three.min.js"></script>
+<noscript><p class="ns">Turn on JavaScript for the 3D rover. Everything else works. GitHub: mdayyuuu-arch</p></noscript>
 <script src="vendor/gsap.min.js"></script>
-<script src="app.js"></script>
+<script src="bundle.js"></script>
 </body>
 </html>
