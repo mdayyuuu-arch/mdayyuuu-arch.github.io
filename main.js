@@ -6,7 +6,7 @@
   var PROJECTS = [
     { n: "AYAAN OS", s: "Live", c: "ai security", d: "Full-stack AI hacker dashboard with four modules: AI Roaster, Recon Engine, Money Tracker and Meme Forge. Built in Termux, powered by Groq LLaMA 3.3 70B.", t: ["React", "Node.js", "Groq AI", "Render"], u: GH + "?tab=repositories", a: "Open live app" },
     { n: "NETGUARD AI", s: "Live", c: "ai security", d: "ML-powered network security dashboard. Real-time packet capture with tshark, anomaly detection and live traffic monitoring.", t: ["Python", "ML", "tshark"], u: GH + "?tab=repositories", a: "Open live dashboard" },
-    { n: "RECONIFY", s: "Live", c: "security", d: "Lightweight OSINT recon tool. Subdomain enumeration, tech stack fingerprinting and breach exposure checks from a single CLI command.", t: ["Python", "OSINT", "CLI"], u: GH + "?tab=repositories", a: "View on GitHub" },
+    { n: "RECONIFY", s: "Live", c: "security", d: "Lightweight OSINT recon tool. Subdomain enumeration, tech stack fingerprinting and breach exposure checks from a single CLI command.", t: ["Python", "OSINT", "CLI"], u: GH + "/reconify", a: "View on GitHub" },
     { n: "AYAANKIT PRO", s: "Live", c: "security", d: "SaaS pentesting toolkit: port scanner, vulnerability checker, DNS and SSL tools, subdomain finder and a PDF report generator.", t: ["Python", "Flask", "Render"], u: GH + "?tab=repositories", a: "Open live tool" },
     { n: "FRIDAY AI ASSISTANT", s: "Live", c: "ai", d: "Iron Man inspired assistant. React and Claude API with Gmail and Calendar integration, a HUD interface and voice support.", t: ["React", "Claude API", "MCP"], u: GH + "?tab=repositories", a: "View project" },
     { n: "UDHAARI TRACKER", s: "Live", c: "tools", d: "Friend debt tracker with WhatsApp reminder automation, a JSON ledger and a pending amount tracker.", t: ["Python", "Automation", "CLI"], u: GH + "?tab=repositories", a: "View on GitHub" },
@@ -166,6 +166,68 @@
     else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; wait = 350; }
     setTimeout(type, wait);
   })();
+
+  /* ---- background music ----
+     Default: cinematic ambient pad generated live (no file, no copyright).
+     Want your own song? Put it next to index.html as music.mp3 and set MUSIC_FILE = "music.mp3" */
+  var MUSIC_FILE = "";
+  var snd = $("snd"), playing = false, ctx = null, master = null, audioEl = null, bellTimer = null;
+  function startSynth() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!ctx) {
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+      var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 650; lp.Q.value = .7; lp.connect(master);
+      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .07; lg.gain.value = 280;
+      lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+      [55, 110, 164.81, 220, 261.63, 329.63].forEach(function (f, i) {
+        [-6, 6].forEach(function (d) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = i < 2 ? "sawtooth" : "triangle"; o.frequency.value = f; o.detune.value = d;
+          g.gain.value = i < 2 ? .05 : .035; o.connect(g); g.connect(lp); o.start();
+        });
+      });
+    }
+    ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(.55, ctx.currentTime, 1.2);
+    var scale = [440, 523.25, 587.33, 659.25, 783.99, 880];
+    (function bell() {
+      if (!playing) return;
+      var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+      o.type = "sine"; o.frequency.value = scale[Math.floor(Math.random() * scale.length)];
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 3.2);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 3.4);
+      bellTimer = setTimeout(bell, 1800 + Math.random() * 2600);
+    })();
+    return true;
+  }
+  function setSound(on) {
+    playing = on; snd.setAttribute("aria-pressed", on);
+    try {
+      if (MUSIC_FILE) {
+        if (!audioEl) { audioEl = new Audio(MUSIC_FILE); audioEl.loop = true; audioEl.volume = .5; }
+        if (on) audioEl.play(); else audioEl.pause();
+      } else if (on) { if (!startSynth()) { playing = false; snd.setAttribute("aria-pressed", false); } }
+      else if (ctx) { clearTimeout(bellTimer); master.gain.setTargetAtTime(0, ctx.currentTime, .4); }
+    } catch (e) { playing = false; snd.setAttribute("aria-pressed", false); }
+  }
+  snd.addEventListener("click", function () { setSound(!playing); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden && playing) setSound(false); });
+
+  /* ---- enter screen: the tap that unlocks audio ---- */
+  var gate = $("gate");
+  gate.hidden = false; document.body.classList.add("locked");
+  function enter(withSound) {
+    if (withSound) setSound(true);
+    gate.classList.add("out"); document.body.classList.remove("locked");
+    setTimeout(function () { gate.hidden = true; }, 1000);
+    $("enterSound").blur();
+  }
+  $("enterSound").addEventListener("click", function () { enter(true); });
+  $("enterSilent").addEventListener("click", function () { enter(false); });
+  $("enterSound").focus();
 
   /* ---- 3D gold particle globe + starfield (plain canvas, no libs) ---- */
   var cv = $("stage"), g = cv.getContext("2d");

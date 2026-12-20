@@ -17,6 +17,24 @@ main,.foot,.nav{position:relative;z-index:3}
 .nav nav a{padding:8px 12px;font-size:14px;color:var(--mute);border-radius:999px;transition:color .2s}
 .nav nav a:hover{color:var(--ink)}
 .nav nav .cta{color:#111;background:linear-gradient(135deg,var(--gold2),var(--gold));font-weight:600}
+.snd{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;margin-right:4px;border-radius:999px;border:1px solid var(--line);background:rgba(20,20,26,.6);color:var(--mute);font:500 13px var(--sans);cursor:pointer;transition:.2s}
+.snd:hover{color:var(--ink);border-color:var(--gold)}
+.snd[aria-pressed=true]{color:var(--gold2);border-color:var(--gold)}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:3px;height:4px;background:currentColor;border-radius:1px}
+.snd[aria-pressed=true] .eq i{animation:eq .9s ease-in-out infinite}
+.snd[aria-pressed=true] .eq i:nth-child(2){animation-delay:.2s}
+.snd[aria-pressed=true] .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:14px}}
+@media(max-width:780px){.snd-t{display:none}.snd{padding:0 12px}}
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#16130c 0%,#050507 70%);transition:opacity .9s,visibility .9s}
+.gate[hidden]{display:none}
+.gate.out{opacity:0;visibility:hidden}
+.gate-in{display:grid;gap:16px;justify-items:center;max-width:520px;animation:gin 1.2s cubic-bezier(.2,.7,.2,1)}
+@keyframes gin{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.mark.big{width:72px;height:72px;border-radius:20px;font-size:38px;box-shadow:0 0 60px rgba(212,175,106,.25)}
+.gate-h{font:400 clamp(40px,10vw,76px)/1 var(--serif);margin:0}
+body.locked{overflow:hidden}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px max(20px,6vw) 70px;max-width:1180px;margin:0 auto;position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);animation:pulse 2s infinite}
